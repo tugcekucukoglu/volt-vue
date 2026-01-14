@@ -27,7 +27,7 @@ export async function add(components: string[], options: CommandOptions) {
         fs.removeSync(tempDir);
         fs.ensureDirSync(tempDir);
 
-        execSync(`git clone --depth 1 ${REPO_URL} ${tempDir}`, { stdio: "ignore" });
+        execSync(`git clone --depth 1 ${REPO_URL} "${tempDir}"`, { stdio: "ignore" });
 
         const baseDir = options.outdir
             ? path.join(process.cwd(), options.outdir)
